@@ -1,4 +1,4 @@
-import { createRouter, createRoute, createRootRoute, Outlet } from '@tanstack/react-router'
+import { createRouter, createRoute, createRootRoute, Outlet, useRouterState } from '@tanstack/react-router'
 import BottomNavBar from '@/components/BottomNavBar'
 import Home from '@/pages/Home/Home'
 import Sos from '@/pages/Sos/Sos'
@@ -8,15 +8,21 @@ import DiaryEditor from '@/pages/Diary/DiaryEditor'
 import Report from '@/pages/Report/Report'
 import Crisis from '@/pages/Crisis/Crisis'
 import Tracker from '@/pages/Tracker/Tracker'
+import Onboarding from '@/pages/Onboarding/Onboarding'
+import Settings from '@/pages/Settings/Settings'
 
-const rootRoute = createRootRoute({
-  component: () => (
+function RootLayout() {
+  const { location } = useRouterState()
+  const hideNav = ['/onboarding', '/crisis'].includes(location.pathname)
+  return (
     <div className="max-w-[520px] mx-auto min-h-screen flex flex-col bg-bg">
       <main className="flex-1 pb-16"><Outlet /></main>
-      <BottomNavBar />
+      {!hideNav && <BottomNavBar />}
     </div>
-  ),
-})
+  )
+}
+
+const rootRoute = createRootRoute({ component: RootLayout })
 
 const homeRoute = createRoute({ getParentRoute: () => rootRoute, path: '/', component: Home })
 const sosRoute = createRoute({ getParentRoute: () => rootRoute, path: '/sos', component: Sos })
@@ -26,8 +32,10 @@ const diaryNewRoute = createRoute({ getParentRoute: () => rootRoute, path: '/dia
 const reportRoute = createRoute({ getParentRoute: () => rootRoute, path: '/report', component: Report })
 const crisisRoute = createRoute({ getParentRoute: () => rootRoute, path: '/crisis', component: Crisis })
 const trackerRoute = createRoute({ getParentRoute: () => rootRoute, path: '/tracker', component: Tracker })
+const onboardingRoute = createRoute({ getParentRoute: () => rootRoute, path: '/onboarding', component: Onboarding })
+const settingsRoute = createRoute({ getParentRoute: () => rootRoute, path: '/settings', component: Settings })
 
-const routeTree = rootRoute.addChildren([homeRoute, sosRoute, sleepRoute, diaryRoute, diaryNewRoute, reportRoute, crisisRoute, trackerRoute])
+const routeTree = rootRoute.addChildren([homeRoute, sosRoute, sleepRoute, diaryRoute, diaryNewRoute, reportRoute, crisisRoute, trackerRoute, onboardingRoute, settingsRoute])
 
 export const router = createRouter({ routeTree })
 
