@@ -1,0 +1,45 @@
+version: '3.8'
+services:
+  supabase-db:
+    image: supabase/postgres:15.1.1.78
+    ports: ['5432:5432']
+    environment:
+      POSTGRES_PASSWORD: postgres
+      POSTGRES_DB: postgres
+    volumes:
+      - supabase-db:/var/lib/postgresql/data
+      - ./supabase/migrations:/docker-entrypoint-initdb.d/migrations
+      - ./supabase/seed.sql:/docker-entrypoint-initdb.d/seed.sql
+
+  supabase-rest:
+    image: postgrest/postgrest:v12.0.2
+    ports: ['3000:3000']
+    environment:
+      PGRST_DB_URI: postgres://postgres:postgres@supabase-db:5432/postgres
+      PGRST_DB_SCHEMA: public
+      PGRST_DB_ANON_ROLE: anon
+      PGRST_JWT_SECRET: super-secret-jwt-token-with-at-least-32-characters
+    depends_on: [supabase-db]
+
+  bot:
+    build: ./bot
+    ports: ['3001:3001']
+    env_file: .env
+    environment:
+      NODE_ENV: development
+    depends_on: [supabase-db]
+    volumes:
+      - ./bot/src:/app/src
+
+  pwa:
+    build:
+      context: ./pwa
+      target: dev
+    ports: ['5173:5173']
+    env_file: .env
+    volumes:
+      - ./pwa/src:/app/src
+      - ./pwa/public:/app/public
+
+volumes:
+  supabase-db:

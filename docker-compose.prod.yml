@@ -1,0 +1,4 @@
+version: '3.8'
+# Production docker-compose — stub
+# TODO: Add production services (managed Supabase, Railway for bot, Vercel/Netlify for PWA)
+services: {}
