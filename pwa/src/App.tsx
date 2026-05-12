@@ -1,5 +1,15 @@
+import { RouterProvider } from '@tanstack/react-router'
+import { QueryClient, QueryClientProvider } from '@tanstack/react-query'
+import { router } from './router'
+
+const queryClient = new QueryClient({
+  defaultOptions: { queries: { staleTime: 1000 * 60 * 5 } },
+})
+
 export default function App() {
-  return <div className="min-h-screen bg-bg text-text-primary flex items-center justify-center">
-    <p>Antistress PWA loading...</p>
-  </div>
+  return (
+    <QueryClientProvider client={queryClient}>
+      <RouterProvider router={router} />
+    </QueryClientProvider>
+  )
 }

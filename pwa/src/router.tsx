@@ -1,0 +1,30 @@
+import { createRouter, createRoute, createRootRoute, Outlet } from '@tanstack/react-router'
+import BottomNavBar from '@/components/BottomNavBar'
+import Home from '@/pages/Home/Home'
+import Sos from '@/pages/Sos/Sos'
+import Sleep from '@/pages/Sleep/Sleep'
+import DiaryList from '@/pages/Diary/DiaryList'
+import Report from '@/pages/Report/Report'
+
+const rootRoute = createRootRoute({
+  component: () => (
+    <div className="max-w-[520px] mx-auto min-h-screen flex flex-col bg-bg">
+      <main className="flex-1 pb-16"><Outlet /></main>
+      <BottomNavBar />
+    </div>
+  ),
+})
+
+const homeRoute = createRoute({ getParentRoute: () => rootRoute, path: '/', component: Home })
+const sosRoute = createRoute({ getParentRoute: () => rootRoute, path: '/sos', component: Sos })
+const sleepRoute = createRoute({ getParentRoute: () => rootRoute, path: '/sleep', component: Sleep })
+const diaryRoute = createRoute({ getParentRoute: () => rootRoute, path: '/diary', component: DiaryList })
+const reportRoute = createRoute({ getParentRoute: () => rootRoute, path: '/report', component: Report })
+
+const routeTree = rootRoute.addChildren([homeRoute, sosRoute, sleepRoute, diaryRoute, reportRoute])
+
+export const router = createRouter({ routeTree })
+
+declare module '@tanstack/react-router' {
+  interface Register { router: typeof router }
+}

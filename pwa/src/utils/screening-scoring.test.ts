@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest'
-import { scorePhq9, scoreGad7, type SeverityLevel } from './screening-scoring'
+import { scorePhq9, scoreGad7 } from './screening-scoring'
 
 describe('scorePhq9', () => {
   it('scores minimal: sum 0-4', () => {
