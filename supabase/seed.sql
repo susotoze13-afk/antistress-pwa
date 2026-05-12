@@ -87,7 +87,8 @@ INSERT INTO techniques (id, name, type, duration_minutes, steps, for_states) VAL
     {"order":5,"text":"Просто замечай ощущения — не пытайся ничего изменить"}
   ]',
   ARRAY['sleep','anxiety_medium']
-);
+)
+ON CONFLICT (name) DO NOTHING;
 
 -- Sleep protocols (3 protocols)
 INSERT INTO sleep_protocols (name, duration_minutes, technique_ids, description) VALUES
@@ -118,4 +119,5 @@ INSERT INTO shuffling_words (word) VALUES
 ('огонь'),('вода'),('земля'),('ветер'),('песок'),
 ('берег'),('тень'),('эхо'),('туман'),('холм'),
 ('пруд'),('крыло'),('корень'),('плод'),('ключ'),
-('ворота'),('тропа'),('остров'),('маяк'),('закат');
+('ворота'),('тропа'),('остров'),('маяк'),('закат')
+ON CONFLICT (word) DO NOTHING;

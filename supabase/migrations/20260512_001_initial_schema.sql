@@ -1,10 +1,12 @@
 -- supabase/migrations/20260512_001_initial_schema.sql
+-- NOTE: users.id must equal auth.uid() — enforced by FK to auth.users(id).
+-- Application must insert with explicit id = auth.uid() at signup.
 
 CREATE EXTENSION IF NOT EXISTS "pgcrypto";
 
 -- Users
 CREATE TABLE users (
-  id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
+  id UUID PRIMARY KEY REFERENCES auth.users(id) ON DELETE CASCADE,
   created_at TIMESTAMP NOT NULL DEFAULT NOW(),
   updated_at TIMESTAMP NOT NULL DEFAULT NOW(),
   timezone VARCHAR(64) NOT NULL DEFAULT 'Europe/Moscow',
@@ -97,11 +99,14 @@ CREATE TABLE shuffling_words (
   word VARCHAR(64) NOT NULL UNIQUE
 );
 
+ALTER TABLE techniques ADD CONSTRAINT techniques_name_unique UNIQUE (name);
+
 -- Indexes
 CREATE INDEX idx_diary_user_created ON diary_entries(user_id, created_at DESC);
 CREATE INDEX idx_checkins_user_date ON checkins(user_id, checked_at DESC);
 CREATE INDEX idx_session_stats_user ON session_stats(user_id, created_at DESC);
 CREATE INDEX idx_user_identities_lookup ON user_identities(provider, provider_user_id);
+CREATE INDEX idx_health_records_user ON health_records(user_id, created_at DESC);
 
 -- Updated_at trigger
 CREATE OR REPLACE FUNCTION update_updated_at()
