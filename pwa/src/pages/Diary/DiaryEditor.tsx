@@ -142,9 +142,11 @@ export default function DiaryEditor() {
               <label className="text-text-secondary text-sm">{q}</label>
               <textarea value={challengeAnswers[i]}
                 onChange={e => {
+                  const val = e.target.value
                   const arr = [...challengeAnswers]
-                  arr[i] = e.target.value
+                  arr[i] = val
                   setChallengeAnswers(arr)
+                  if (containsCrisisKeyword(val)) setCrisisDetected(true)
                 }}
                 className="min-h-[72px] bg-surface border border-border rounded-xl p-3
                            text-text-primary placeholder-text-secondary resize-none
@@ -163,12 +165,19 @@ export default function DiaryEditor() {
             На основе разбора — сформулируй более сбалансированную мысль
           </p>
           <textarea value={balancedThought}
-            onChange={e => setBalancedThought(e.target.value)}
+            onChange={e => handleTextChange(e.target.value, setBalancedThought)}
             placeholder="Например: Критика — не приговор. Я могу учиться и улучшаться..."
             className="flex-1 min-h-[160px] bg-surface border border-border rounded-xl p-4
                        text-text-primary placeholder-text-secondary resize-none
                        focus:outline-none focus:border-primary" />
         </div>
+      )}
+
+      {/* Mutation error */}
+      {mutation.isError && (
+        <p className="text-error text-sm text-center pb-2">
+          Не удалось сохранить запись. Попробуй ещё раз.
+        </p>
       )}
 
       {/* Navigation */}
