@@ -43,6 +43,8 @@ npx supabase stop
 - `VITE_TELEGRAM_BOT_USERNAME` — username бота для PWA
 - `VITE_AUTH_MOCK` — (только dev) `true` = автологин с тестовым UUID, не требует Telegram Bot
 - `VITE_SKIP_TELEGRAM` — (только dev) `true` = пропустить Telegram Login Widget
+- `VAPID_PUBLIC_KEY` — публичный VAPID ключ для Web Push уведомлений
+- `VAPID_PRIVATE_KEY` — приватный VAPID ключ (только бэкенд/бот)
 
 ## Структура проекта
 

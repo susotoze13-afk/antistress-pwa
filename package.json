@@ -1,12 +1,13 @@
 {
   "name": "antistress-pwa-monorepo",
   "private": true,
+  "workspaces": ["pwa", "bot"],
   "scripts": {
     "dev": "docker compose up",
-    "dev:pwa": "cd pwa && npm run dev",
-    "dev:bot": "cd bot && npm run dev",
-    "test": "cd pwa && npm test && cd ../bot && npm test",
-    "lint": "cd pwa && npm run lint && cd ../bot && npm run lint",
-    "build": "cd pwa && npm run build && cd ../bot && npm run build"
+    "dev:pwa": "npm run --prefix pwa dev",
+    "dev:bot": "npm run --prefix bot dev",
+    "test": "npm run --prefix pwa test && npm run --prefix bot test",
+    "lint": "npm run --prefix pwa lint && npm run --prefix bot lint",
+    "build": "npm run --prefix pwa build && npm run --prefix bot build"
   }
 }
