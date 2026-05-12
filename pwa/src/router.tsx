@@ -11,12 +11,14 @@ import Tracker from '@/pages/Tracker/Tracker'
 import Onboarding from '@/pages/Onboarding/Onboarding'
 import Settings from '@/pages/Settings/Settings'
 
+const NO_NAV_PATHS = ['/onboarding', '/crisis', '/diary/new']
+
 function RootLayout() {
   const { location } = useRouterState()
-  const hideNav = ['/onboarding', '/crisis'].includes(location.pathname)
+  const hideNav = NO_NAV_PATHS.includes(location.pathname)
   return (
     <div className="max-w-[520px] mx-auto min-h-screen flex flex-col bg-bg">
-      <main className="flex-1 pb-16"><Outlet /></main>
+      <main className={`flex-1 ${hideNav ? '' : 'pb-16'}`}><Outlet /></main>
       {!hideNav && <BottomNavBar />}
     </div>
   )
