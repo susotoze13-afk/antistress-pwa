@@ -1,0 +1,10 @@
+node_modules/
+dist/
+.env
+.env.local
+*.local
+.DS_Store
+pwa/dist/
+bot/dist/
+supabase/.branches/
+supabase/.temp/
