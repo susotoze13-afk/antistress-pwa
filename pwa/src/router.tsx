@@ -5,6 +5,7 @@ import Sos from '@/pages/Sos/Sos'
 import Sleep from '@/pages/Sleep/Sleep'
 import DiaryList from '@/pages/Diary/DiaryList'
 import Report from '@/pages/Report/Report'
+import Crisis from '@/pages/Crisis/Crisis'
 
 const rootRoute = createRootRoute({
   component: () => (
@@ -20,8 +21,9 @@ const sosRoute = createRoute({ getParentRoute: () => rootRoute, path: '/sos', co
 const sleepRoute = createRoute({ getParentRoute: () => rootRoute, path: '/sleep', component: Sleep })
 const diaryRoute = createRoute({ getParentRoute: () => rootRoute, path: '/diary', component: DiaryList })
 const reportRoute = createRoute({ getParentRoute: () => rootRoute, path: '/report', component: Report })
+const crisisRoute = createRoute({ getParentRoute: () => rootRoute, path: '/crisis', component: Crisis })
 
-const routeTree = rootRoute.addChildren([homeRoute, sosRoute, sleepRoute, diaryRoute, reportRoute])
+const routeTree = rootRoute.addChildren([homeRoute, sosRoute, sleepRoute, diaryRoute, reportRoute, crisisRoute])
 
 export const router = createRouter({ routeTree })
 
