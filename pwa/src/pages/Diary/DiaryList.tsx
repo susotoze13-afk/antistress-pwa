@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useState, useDeferredValue } from 'react'
 import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query'
 import { Link } from '@tanstack/react-router'
 import { fetchDiaryEntries, deleteDiaryEntry, type DiaryEntry } from '@/api/diary.api'
@@ -43,12 +43,13 @@ function EntryCard({ entry, onDelete }: { entry: DiaryEntry; onDelete: () => voi
 
 export default function DiaryList() {
   const [search, setSearch] = useState('')
+  const debouncedSearch = useDeferredValue(search)
   const { isGuest } = useAuthStore()
   const qc = useQueryClient()
 
-  const { data } = useQuery({
-    queryKey: ['diary', search],
-    queryFn: () => fetchDiaryEntries(1, search),
+  const { data, isLoading, isError } = useQuery({
+    queryKey: ['diary', debouncedSearch],
+    queryFn: () => fetchDiaryEntries(1, debouncedSearch),
     enabled: !isGuest,
   })
 
@@ -78,28 +79,42 @@ export default function DiaryList() {
         )}
       </div>
 
-      {isGuest ? (
-        <div className="flex flex-col items-center justify-center py-16 gap-4 text-center">
-          <span className="text-5xl">📝</span>
-          <p className="text-text-secondary">Войди через Telegram для доступа к дневнику</p>
-          <Link to="/onboarding"
-            className="px-6 py-3 rounded-xl bg-primary text-white font-semibold">
-            Войти
-          </Link>
+      {isLoading && (
+        <div className="flex justify-center py-16">
+          <div className="w-8 h-8 border-2 border-primary border-t-transparent rounded-full animate-spin" />
         </div>
-      ) : data?.data.length === 0 ? (
-        <div className="flex flex-col items-center justify-center py-16 gap-4 text-center">
-          <span className="text-5xl">📝</span>
-          <p className="text-text-primary font-semibold">Пока нет записей</p>
-          <p className="text-text-secondary text-sm">Запиши ситуацию, которая тебя беспокоит</p>
-        </div>
-      ) : (
-        <div className="flex flex-col gap-3">
-          {data?.data.map(entry => (
-            <EntryCard key={entry.id} entry={entry}
-              onDelete={() => deleteMutation.mutate(entry.id)} />
-          ))}
-        </div>
+      )}
+      {isError && (
+        <p className="text-error text-center py-8 text-sm">Не удалось загрузить записи</p>
+      )}
+      {!isLoading && !isError && (
+        isGuest ? (
+          <div className="flex flex-col items-center justify-center py-16 gap-4 text-center">
+            <span className="text-5xl">📝</span>
+            <p className="text-text-secondary">Войди через Telegram для доступа к дневнику</p>
+            <Link to="/onboarding"
+              className="px-6 py-3 rounded-xl bg-primary text-white font-semibold">
+              Войти
+            </Link>
+          </div>
+        ) : data?.data.length === 0 ? (
+          <div className="flex flex-col items-center justify-center py-16 gap-4 text-center">
+            <span className="text-5xl">📝</span>
+            <p className="text-text-primary font-semibold">Пока нет записей</p>
+            <p className="text-text-secondary text-sm">Запиши ситуацию, которая тебя беспокоит</p>
+          </div>
+        ) : (
+          <div className="flex flex-col gap-3">
+            {data?.data.map(entry => (
+              <EntryCard key={entry.id} entry={entry}
+                onDelete={() => {
+                  if (window.confirm('Удалить запись?')) {
+                    deleteMutation.mutate(entry.id)
+                  }
+                }} />
+            ))}
+          </div>
+        )
       )}
 
       {!isGuest && (

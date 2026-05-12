@@ -32,9 +32,12 @@ export async function fetchDiaryEntries(page = 1, q = ''): Promise<{ data: Diary
     .range(from, from + limit - 1)
 
   if (q.trim()) {
-    query = query.or(
-      `situation.ilike.%${q}%,automatic_thought.ilike.%${q}%,emotion.ilike.%${q}%`
-    )
+    const safe = q.replace(/[%,.'()\[\]]/g, '')
+    if (safe.trim()) {
+      query = query.or(
+        `situation.ilike.%${safe}%,automatic_thought.ilike.%${safe}%,emotion.ilike.%${safe}%`
+      )
+    }
   }
 
   const { data, error, count } = await query
