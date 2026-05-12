@@ -4,7 +4,7 @@ const NAV = [
   { to: '/', icon: '🏠', label: 'Главная' },
   { to: '/sos', icon: '🆘', label: 'SOS' },
   { to: '/sleep', icon: '🌙', label: 'Сон' },
-  { to: '/diary', icon: '📝', label: 'Дневник' },
+  { to: '/tracker', icon: '😊', label: 'Трекер' },
   { to: '/report', icon: '📊', label: 'Отчёт' },
 ] as const
 
